@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaEdu-8B v1.0 — Indonesian Verifiable Reasoning Explorer &amp; Quiz</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">NusaStack Ecosystem · NusaEdu-8B v1.0</span>
+        <span class="badge">Qwen/Qwen3-8B Native bf16 LoRA (r=32, α=64)</span>
+        <span class="badge">SymPy-Verified · 6 Domain Nasional</span>
+        <span class="badge">Apache-2.0 · Standalone Q4_K_M GGUF</span>
+      </div>
+      <h1>NusaEdu-8B v1.0 — Penalaran Edukatif Terverifikasi Bahasa Indonesia</h1>
+      <p>
+        Eksplorasi rantai berpikir <code>&lt;think&gt;...&lt;/think&gt;</code> &amp; kuis interaktif pada <code>n = 360</code> soal uji tak-terlihat (<code>60 × 6</code> domain: UTBK Penalaran Matematika, UTBK Literasi &amp; Penalaran Umum, CPNS TIU/TWK/TKP, Sains Kurikulum Merdeka &amp; Pajak UMKM, Olimpiade OSN, dan Pedagogi Abstention) antara <strong>Untuned Qwen/Qwen3-8B</strong> vs <strong>NusaEdu-8B v1.0</strong>.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-lora" target="_blank" rel="noopener">🧠 LoRA Adapter</a>
+        <a href="https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-gguf" target="_blank" rel="noopener">📦 GGUF (Q4_K_M + LoRA F16)</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusaedu-bench" target="_blank" rel="noopener">📊 Dataset nusaedu-bench</a>
+        <a href="https://github.com/ridloabelian/nusaedu" target="_blank" rel="noopener">💻 GitHub NusaEdu</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack Unified</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🌐 Ecosystem Hub</a>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <section class="card">
+      <div class="mode-header">
+        <h2>Mode Interaktif: Explorer &amp; Kuis Uji Mandiri</h2>
+        <div id="mode-switch" class="pill-strip" style="margin-bottom:0">
+          <button type="button" class="pill active" data-appmode="explorer">🔍 Explorer &lt;think&gt; Base vs NusaEdu-8B</button>
+          <button type="button" class="pill" data-appmode="quiz">📝 Kuis Interaktif (Uji Kemampuan Anda)</button>
+        </div>
+      </div>
+
+      <div id="domain-filter" class="pill-strip"></div>
+      <div id="sample-pills" class="pill-strip"></div>
+      <div id="sample-meta" class="meta-bar">Memuat data evaluasi NusaEdu-8B...</div>
+
+      <div class="context-panel">
+        <h3>Soal Uji Unseen (<span id="question-domain-label">-</span>)</h3>
+        <pre id="question-body" class="turn-body"></pre>
+      </div>
+
+      <div id="quiz-panel" class="quiz-panel hidden">
+        <h3>Jawab Soal Sebelum Membuka Pembahasan Model</h3>
+        <div class="quiz-controls">
+          <input id="quiz-input" type="text" placeholder="Ketik Jawaban Akhir (mis. Rp720.000, B, 3/8, atau TIDAK DAPAT DITENTUKAN)..." />
+          <button id="quiz-submit" type="button" class="pill active">Periksa Jawaban</button>
+          <button id="quiz-reveal" type="button" class="pill">Buka &lt;think&gt; Model</button>
+        </div>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+
+      <div id="explorer-panel">
+        <div id="view-tabs" class="pill-strip">
+          <button type="button" class="pill active" data-view="full">Lengkap (&lt;think&gt; + Pembahasan + Jawaban)</button>
+          <button type="button" class="pill" data-view="think">Hanya Blok &lt;think&gt; (Cek Drift Bahasa)</button>
+          <button type="button" class="pill" data-view="answer">Pembahasan &amp; Jawaban Akhir</button>
+        </div>
+
+        <div class="compare-grid">
+          <div class="col-box">
+            <h3><span>Target Terverifikasi SymPy</span><span class="tag ok">CLEAN-ROOM</span></h3>
+            <div id="gt-badges" class="score-row"></div>
+            <pre id="gt-view" class="code-out"></pre>
+          </div>
+          <div class="col-box">
+            <h3><span>Untuned Base (Qwen3-8B)</span></h3>
+            <div id="base-badges" class="score-row"></div>
+            <pre id="base-view" class="code-out"></pre>
+          </div>
+          <div class="col-box">
+            <h3><span>Fine-Tuned NusaEdu-8B v1.0</span></h3>
+            <div id="ft-badges" class="score-row"></div>
+            <pre id="ft-view" class="code-out"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Benchmark Unseen Keseluruhan (n = 360 Soal Disjoint · Base vs NusaEdu-8B v1.0)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr><th>Metrik Evaluasi</th><th>Untuned Qwen3-8B</th><th>NusaEdu-8B v1.0</th><th>Delta</th></tr>
+          </thead>
+          <tbody id="bench-overall-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Rincian Per Domain Nasional (60 Soal Unseen × 6 Domain = 360)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>N</th>
+              <th>Base Exact Acc</th>
+              <th>NusaEdu Exact Acc</th>
+              <th>Base ID Purity</th>
+              <th>NusaEdu ID Purity</th>
+              <th>NusaEdu Rubric</th>
+            </tr>
+          </thead>
+          <tbody id="bench-domain-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quickstart Lokal (1-Click Ollama &amp; GGUF)</h2>
+      <pre class="code-out">ollama run hf.co/ridloabelian/nusaedu-qwen3-8b-gguf:Q4_K_M
+
+# Atau pasang manual dengan Modelfile:
+huggingface-cli download ridloabelian/nusaedu-qwen3-8b-gguf nusaedu-qwen3-8b-v1-Q4_K_M.gguf --local-dir ./deploy
+ollama create nusaedu-8b -f deploy/Modelfile.nusaedu
+ollama run nusaedu-8b</pre>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
