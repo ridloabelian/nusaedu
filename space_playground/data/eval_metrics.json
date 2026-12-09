@@ -1,0 +1,209 @@
+{
+  "model_id": "ridloabelian/nusaedu-qwen3-8b-lora",
+  "gguf_model_id": "ridloabelian/nusaedu-qwen3-8b-gguf",
+  "base_model": "Qwen/Qwen3-8B",
+  "dataset": "ridloabelian/nusaedu-bench",
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "cc": "8.9",
+    "vram_gb": 22.0,
+    "dtype": "torch.bfloat16",
+    "quantization": "native_bf16_lora"
+  },
+  "training": {
+    "train_samples": 1800,
+    "val_samples": 180,
+    "test_samples": 360,
+    "epochs": 2,
+    "train_bs": 1,
+    "grad_accum": 16,
+    "effective_bs": 16,
+    "optimizer_steps": 226,
+    "lr": 0.00015,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "val_loss": 1.3,
+    "train_seconds": 2868.6
+  },
+  "eval_seconds": {
+    "base": 1690.8,
+    "finetuned": 969.1
+  },
+  "base": {
+    "overall": {
+      "count": 360,
+      "exact_answer_acc": 0.4278,
+      "format_tag_compliance": 0.4222,
+      "indonesian_purity_rate": 0.0,
+      "non_english_drift_rate": 0.5694,
+      "rubric_step_completeness": 0.3669,
+      "abstention_acc": 0.5833,
+      "false_abstention_rate": 0.0
+    },
+    "per_domain": {
+      "cpns_tiu_twk_tkp": {
+        "count": 60,
+        "exact_answer_acc": 0.6833,
+        "format_tag_compliance": 0.6667,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.6833,
+        "rubric_step_completeness": 0.4595,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "olimpiade_osn_logika": {
+        "count": 60,
+        "exact_answer_acc": 0.0,
+        "format_tag_compliance": 0.0,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.1333,
+        "rubric_step_completeness": 0.075,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "pedagogi_abstention": {
+        "count": 60,
+        "exact_answer_acc": 0.5833,
+        "format_tag_compliance": 0.5667,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.7667,
+        "rubric_step_completeness": 0.4694,
+        "abstention_acc": 0.5833,
+        "false_abstention_rate": 0.0
+      },
+      "sains_kurikulum_merdeka": {
+        "count": 60,
+        "exact_answer_acc": 0.1167,
+        "format_tag_compliance": 0.1167,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.1667,
+        "rubric_step_completeness": 0.0956,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "utbk_literasi_penalaran_umum": {
+        "count": 60,
+        "exact_answer_acc": 0.6833,
+        "format_tag_compliance": 0.6667,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.9167,
+        "rubric_step_completeness": 0.6028,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "utbk_penalaran_matematika": {
+        "count": 60,
+        "exact_answer_acc": 0.5,
+        "format_tag_compliance": 0.5167,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.75,
+        "rubric_step_completeness": 0.4989,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      }
+    }
+  },
+  "finetuned": {
+    "overall": {
+      "count": 360,
+      "exact_answer_acc": 0.6972,
+      "format_tag_compliance": 0.9917,
+      "indonesian_purity_rate": 0.9944,
+      "non_english_drift_rate": 0.0028,
+      "rubric_step_completeness": 0.8285,
+      "abstention_acc": 0.7667,
+      "false_abstention_rate": 0.0028
+    },
+    "per_domain": {
+      "cpns_tiu_twk_tkp": {
+        "count": 60,
+        "exact_answer_acc": 0.8833,
+        "format_tag_compliance": 0.9833,
+        "indonesian_purity_rate": 0.9833,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.8457,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "olimpiade_osn_logika": {
+        "count": 60,
+        "exact_answer_acc": 0.3833,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 0.9833,
+        "non_english_drift_rate": 0.0167,
+        "rubric_step_completeness": 0.8567,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "pedagogi_abstention": {
+        "count": 60,
+        "exact_answer_acc": 0.7667,
+        "format_tag_compliance": 0.9833,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.7278,
+        "abstention_acc": 0.7667,
+        "false_abstention_rate": 0.0
+      },
+      "sains_kurikulum_merdeka": {
+        "count": 60,
+        "exact_answer_acc": 0.4667,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.777,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      },
+      "utbk_literasi_penalaran_umum": {
+        "count": 60,
+        "exact_answer_acc": 0.8833,
+        "format_tag_compliance": 0.9833,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.8394,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0167
+      },
+      "utbk_penalaran_matematika": {
+        "count": 60,
+        "exact_answer_acc": 0.8,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9244,
+        "abstention_acc": null,
+        "false_abstention_rate": 0.0
+      }
+    }
+  },
+  "delta_gain": {
+    "exact_answer_acc": 0.2694,
+    "format_tag_compliance": 0.5695,
+    "indonesian_purity_rate": 0.9944,
+    "non_english_drift_rate": -0.5666,
+    "rubric_step_completeness": 0.4616,
+    "abstention_acc": 0.1834,
+    "false_abstention_rate": 0.0028
+  },
+  "gguf": {
+    "llama_cpp_tag": "b13097",
+    "q4_k_m": {
+      "filename": "nusaedu-qwen3-8b-v1-Q4_K_M.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 5027783680,
+      "size_mb": 4794.87,
+      "sha256": "f050728109fb3984065dbaed6721f3a376d9359aa9160d38a5bf93ccfb257d6b"
+    },
+    "lora_f16": {
+      "filename": "nusaedu-qwen3-8b-v1-lora-f16.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 174623232,
+      "size_mb": 166.53,
+      "sha256": "a05c39321702be71b45f567ca2eb1e9225dd3a04efda3b5ec454b38e025527fc"
+    },
+    "smoke_output_preview": "Top 1: Hitung beban pajak = 0,5% * (650000000 - 500000000) = 750000.\nTop 2: PPh Final terutang = Rp750.000.\n</think>\n\nPPh Final terutang = Rp750.000.\n\nJawaban Akhir: Rp750.000\n\n> EOF by user"
+  }
+}

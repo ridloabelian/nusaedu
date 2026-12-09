@@ -1,12 +1,12 @@
 ---
 title: NusaEdu-8B v1.0 Playground
 emoji: 🎓
-colorFrom: emerald
+colorFrom: green
 colorTo: indigo
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Frontier Indonesian Verifiable Reasoning LLM (UTBK/CPNS/STEM/OSN)
+short_description: Indonesian Verifiable Reasoning LLM (UTBK/CPNS/STEM/OSN)
 ---
 
 # NusaEdu-8B v1.0 — Indonesian Verifiable Reasoning Explorer & Quiz

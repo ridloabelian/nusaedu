@@ -59,8 +59,17 @@
     return s.replace(/\s+/g, "").replace(/,/g, ".").toUpperCase();
   }
 
+  function stripSpecials(rawText) {
+    let txt = String(rawText || "");
+    const endIdx = txt.indexOf("<|im_end|>");
+    if (endIdx >= 0) txt = txt.slice(0, endIdx);
+    const eotIdx = txt.indexOf("<|endoftext|>");
+    if (eotIdx >= 0) txt = txt.slice(0, eotIdx);
+    return txt.trim();
+  }
+
   function extractThinkOutside(rawText) {
-    const txt = String(rawText || "");
+    const txt = stripSpecials(rawText);
     const m = txt.match(/<think>([\s\S]*?)<\/think>/);
     if (m) {
       return {
@@ -77,6 +86,7 @@
     else if (who === "base") raw = item.base_raw_output || "(Belum dievaluasi)";
     else raw = item.finetuned_raw_output || "(Belum dievaluasi)";
 
+    raw = stripSpecials(raw);
     const parts = extractThinkOutside(raw);
     if (viewMode === "think") {
       return parts.think ? `<think>\n${parts.think}\n</think>` : "(Tidak ada blok <think>...</think> tertutup)";

@@ -252,6 +252,8 @@ def evaluate_unseen_test(
     all_records: list[dict[str, Any]] = []
     preds_by_id: dict[str, dict[str, Any]] = {}
 
+    eos_ids = [tid for tid in (tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|endoftext|>")) if isinstance(tid, int) and tid >= 0]
+
     def _run_chunk(prompts: list[str]) -> list[str]:
         inputs = tokenizer(
             prompts,
@@ -267,7 +269,7 @@ def evaluate_unseen_test(
             do_sample=False,
             use_cache=True,
             pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
-            eos_token_id=tokenizer.eos_token_id,
+            eos_token_id=eos_ids if len(eos_ids) > 1 else tokenizer.eos_token_id,
         )
         in_len = inputs["input_ids"].shape[1]
         return tokenizer.batch_decode(gen_ids[:, in_len:], skip_special_tokens=False)
@@ -719,6 +721,8 @@ def run_pipeline(args: argparse.Namespace) -> None:
         train_bs, grad_accum, eval_bs = 8, 2, 24
     elif vram_gb >= 35:
         train_bs, grad_accum, eval_bs = 4, 4, 16
+    elif vram_gb >= 20:
+        train_bs, grad_accum, eval_bs = 1, 16, 16
     else:
         train_bs, grad_accum, eval_bs = 1, 16, 8
 
@@ -1075,7 +1079,7 @@ def main() -> int:
     parser.add_argument("--work-root", type=Path, default=Path("/content/nusaedu_work"))
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--lr", type=float, default=1.5e-4)
-    parser.add_argument("--eval-max-tokens", type=int, default=1024)
+    parser.add_argument("--eval-max-tokens", type=int, default=768)
     parser.add_argument("--seed", type=int, default=20261209)
     parser.add_argument("--upload-hf", action="store_true")
     args = parser.parse_args()

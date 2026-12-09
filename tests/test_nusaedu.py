@@ -195,6 +195,23 @@ class TestEvaluatorAndDeploy(unittest.TestCase):
             self.assertTrue((out_dir / "test.jsonl").is_file())
             self.assertEqual(len((out_dir / "test.jsonl").read_text(encoding="utf-8").splitlines()), 360)
 
+    def test_space_playground_data_and_eval_metrics(self) -> None:
+        space_dir = ROOT / "space_playground"
+        metrics_path = space_dir / "data" / "eval_metrics.json"
+        showcase_path = space_dir / "data" / "showcase_samples.json"
+        self.assertTrue(metrics_path.is_file())
+        self.assertTrue(showcase_path.is_file())
+
+        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        self.assertEqual(metrics["base"]["overall"]["count"], 360)
+        self.assertEqual(metrics["finetuned"]["overall"]["count"], 360)
+        self.assertEqual(set(metrics["finetuned"]["per_domain"].keys()), set(ALL_DOMAINS))
+        for dom in ALL_DOMAINS:
+            self.assertEqual(metrics["finetuned"]["per_domain"][dom]["count"], 60)
+
+        showcase = json.loads(showcase_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(showcase), 12)
+
 
 if __name__ == "__main__":
     unittest.main()
