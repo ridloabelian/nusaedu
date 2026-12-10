@@ -5,6 +5,7 @@
 [![Model GGUF](https://img.shields.io/badge/HF%20GGUF-ridloabelian%2Fnusaedu--qwen3--8b--gguf-teal)](https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-gguf)
 [![Space](https://img.shields.io/badge/HF%20Space-nusaedu--playground-orange)](https://huggingface.co/spaces/ridloabelian/nusaedu-playground)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](./LICENSE)
+[![CI](https://github.com/ridloabelian/nusaedu/actions/workflows/ci.yml/badge.svg)](https://github.com/ridloabelian/nusaedu/actions/workflows/ci.yml)
 
 **NusaEdu-8B v1.0** adalah model penalaran edukatif berbahasa Indonesia di atas **`Qwen/Qwen3-8B` (`Apache-2.0`)** untuk **UTBK-SNBT, CPNS/PPPK (TIU/TWK/TKP), Kurikulum Merdeka STEM & Pajak UMKM (`PP 55/2022` & `PMK 131/2024`), Olimpiade OSN, dan Pedagogi Abstention** dengan rantai `<think>...</think>` Bahasa Indonesia murni, `Pembahasan:` langkah demi langkah, dan format terstandar `Jawaban Akhir: <jawaban>`.
 
@@ -68,6 +69,15 @@ ollama run nusaedu-8b
 ## Pengujian Lokal
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m compileall -q src scripts colab_jobs tests
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m pytest -v
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 scripts/build_dataset.py --audit-only
 ```
+
+## Ekosistem NusaStack
+
+- **HF Dataset:** https://huggingface.co/datasets/ridloabelian/nusaedu-bench
+- **HF LoRA Adapter:** https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-lora
+- **HF GGUF (`Q4_K_M` + LoRA `f16`):** https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-gguf
+- **HF Playground Space:** https://huggingface.co/spaces/ridloabelian/nusaedu-playground
+- **NusaStack Unified Pipeline (`nusastack>=2.1.0`):** https://github.com/ridloabelian/nusastack · [Starter Kit](https://github.com/ridloabelian/nusastack-starter-kit)

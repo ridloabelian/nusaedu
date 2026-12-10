@@ -12,6 +12,19 @@ requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
+keywords = ["indonesian-nlp", "education", "reasoning", "sympy", "qwen3", "llm"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "sympy>=1.13",
 ]
@@ -28,6 +41,16 @@ train = [
     "accelerate>=0.34",
     "datasets>=2.18",
 ]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusaedu"
+Repository = "https://github.com/ridloabelian/nusaedu"
+Issues = "https://github.com/ridloabelian/nusaedu/issues"
+HuggingFace = "https://huggingface.co/ridloabelian/nusaedu-qwen3-8b-lora"
+NusaStack = "https://github.com/ridloabelian/nusastack"
 
 [tool.setuptools.packages.find]
 where = ["src"]
